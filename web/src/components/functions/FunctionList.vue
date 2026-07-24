@@ -38,6 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             variant="primary"
             size="sm"
             data-test="function-list-add-function-btn"
+            title="Create a new VRL or JavaScript function"
             @click="showAddUpdateFn({})"
           >
             {{ t(`function.add`) }}
