@@ -100,15 +100,20 @@ jobs:
         run: cargo build --profile release-ci --target x86_64-unknown-linux-gnu
 
       # ---- Run TestBot against the host-native SUT ----
-      - uses: skyramp/testbot@0fa71719e66159ba7a3186cdcc5bcc671a2e0b03 # v0.11.2
+      - uses: skyramp/testbot@56c939dd9d2764e637c02739915731767769c045 # v0.11.6
+        # POM-aware code reuse is flag-gated and pinned OFF by default in testbot runs
+        # (letsramp/mcp#711 + testbot#300); this testbed exists to exercise it, so the
+        # runner env re-enables it (testbot#302 forwards it to the MCP server).
+        env:
+          SKYRAMP_FEATURE_POM_REUSE: "1"
         with:
           skyrampLicenseFile: ${{ secrets.SKYRAMP_LICENSE_FILE }}
           anthropicApiKey: ${{ secrets.SKYRAMP_TESTBOT_API_KEY }}
           githubToken: ${{ steps.skyramp-testbot-app-token.outputs.token }}
           githubAppId: ${{ secrets.SKYRAMP_TESTBOT_APP_ID }}
           githubAppPrivateKey: ${{ secrets.SKYRAMP_TESTBOT_APP_PRIVATE_KEY }}
-          # Pin the POM code-reuse release candidate (don't drift with npm `latest`).
-          skyrampMcpVersion: '0.3.2-rc.pom-4'
+          # Pin the published release (don't drift with npm `latest`).
+          skyrampMcpVersion: '0.3.3'
           targetSetupCommand: './deployment-testbot/setup.sh'
           targetReadyCheckCommand: 'curl -sf http://localhost:5080/web/login'
           authTokenCommand: './deployment-testbot/get-token.sh'
