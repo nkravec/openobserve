@@ -100,7 +100,7 @@ jobs:
         run: cargo build --profile release-ci --target x86_64-unknown-linux-gnu
 
       # ---- Run TestBot against the host-native SUT ----
-      - uses: skyramp/testbot@56c939dd9d2764e637c02739915731767769c045 # v0.11.6
+      - uses: skyramp/testbot@15b35b4f7fc705aa12e96bb0aa65e238738ccdb7 # v0.11.7
         # POM-aware code reuse is flag-gated and pinned OFF by default in testbot runs
         # (letsramp/mcp#711 + testbot#300); this testbed exists to exercise it, so the
         # runner env re-enables it (testbot#302 forwards it to the MCP server).
