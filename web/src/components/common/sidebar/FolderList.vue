@@ -27,7 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
               size="icon"
               @click.stop="addFolder"
               data-test="dashboard-new-folder-btn"
-              title="Add Folder"
+              title="Create a new dashboard folder"
             >
               <OIcon name="add" size="sm" />
             </OButton>
